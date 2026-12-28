@@ -1,3 +1,5 @@
+package Practice;
+
 public class PojoPostRequest {
     public String getName() {
         return name;

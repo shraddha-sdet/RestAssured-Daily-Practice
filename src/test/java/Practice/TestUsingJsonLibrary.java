@@ -1,25 +1,23 @@
-import org.json.JSONObject;
-import org.json.JSONTokener;
-import org.testng.annotations.Test;
+package Practice;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
+import org.json.JSONObject;
+import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
-public class TestUsingExternalJson {
 
+public class TestUsingJsonLibrary {
     @Test
-    void testExternalJSON() throws FileNotFoundException {
-        File f=new File(".\\body.json");
-         FileReader fr=new FileReader(f);
-        JSONTokener jt=new JSONTokener(fr);
+    void testPostUsingJSON()
+    {
+        JSONObject data=new JSONObject();
+        data.put("name","Maya");
+        data.put("location","scotland");
+        data.put("phone","123456");
 
-
-        JSONObject data=new JSONObject(jt);
-
+        String CourseArr[]={"c","c++"};
+        data.put("Courses",CourseArr);
 
 
         given().contentType("application/json").body(data.toString())
@@ -32,5 +30,4 @@ public class TestUsingExternalJson {
                 .header("Content-Type","application/json")
                 .log().all();
     }
-    }
-
+}
