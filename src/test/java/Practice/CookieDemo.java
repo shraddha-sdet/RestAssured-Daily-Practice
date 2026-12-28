@@ -1,9 +1,13 @@
+package Practice;
+
 import io.restassured.http.Header;
 import io.restassured.http.Headers;
-import io.restassured.internal.RestAssuredResponseOptionsImpl;
 import io.restassured.response.Response;
+import org.json.JSONObject;
 import org.testng.annotations.Test;
 import static org.hamcrest.Matchers.equalTo;
+
+import java.util.HashMap;
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
@@ -76,4 +80,49 @@ public class CookieDemo
         }
     }
 
+    public static class DiffWaysToCreatePostRequestBody {
+        @Test(priority=1)
+        void testPostUsingHashMap()
+        {
+            HashMap data=new HashMap();
+            data.put("name","Scott");
+            data.put("location","france");
+            data.put("phone","123456");
+
+            String CourseArr[]={"c","c++"};
+            data.put("Courses",CourseArr);
+
+
+            given().contentType("application/json").body(data)
+                    .when().post("http://localhost:3000/students")
+                    .then().statusCode(201)
+                    .body("location",equalTo("france"))
+                    .body("phone",equalTo("123456"))
+            .body("Courses[0]",equalTo("c"))
+            .body("Courses[1]",equalTo("c++"))
+                    .header("Content-Type","application/json")
+                    .log().all();
+        }
+
+        @Test(priority=2)
+        void testDelete()
+        {
+            given()
+                    .when().delete("http://localhost:3000/students/wQoh7Skq6zk")
+                    .then().statusCode(200);
+        }
+    }
+
+    public static class JsonTest {
+        public static void main(String[] args) {
+
+            JSONObject data = new JSONObject();
+
+            data.put("name", "Scott");
+            data.put("location", "France");
+            data.put("phone", "123456");
+
+            System.out.println(data.toString(4));
+        }
+    }
 }
